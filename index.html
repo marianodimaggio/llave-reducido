@@ -605,8 +605,7 @@ function render(){
     const cerrado = !!(jr && jr.gana && jr.estado !== 'parcial');
     const sello = cerrado ? '<span class="jugado">Jugado</span>'
                 : (jr ? '<span class="jugado abierto">A confirmar</span>' : '');
-    const aviso = (jr && jr.nota && !cerrado)
-                ? '<div class="nota-llave">'+jr.nota+'</div>' : '';
+    const aviso = (jr && jr.nota) ? '<div class="nota-llave">'+jr.nota+'</div>' : '';
     return '<div class="m '+(conColon?'colon':'')+(cerrado?' resuelto':'')+(jr&&!cerrado?' suspendido':'')
       + marca('f1:'+l.id)+'">'
       + '<div class="tag">Llave '+(i+1)+' · '+l.rot+sello+tocar('f1:'+l.id)+'</div>'
@@ -632,18 +631,20 @@ function render(){
       const w = S.cuartos[i];
       const conColon = (cr.top===MI_CLUB||cr.bot===MI_CLUB);
       const jc = resultadoDe(JUGADOS && JUGADOS.cuartos, cr.top, cr.bot);
-      return '<div class="m '+(conColon?'colon':'')+(jc?' resuelto':'')+marca('cu:'+i)+'"><div class="tag">'+cr.rot+' de los 8 clasificados'
-        + (jc ? '<span class="jugado">Jugado</span>' : '') + tocar('cu:'+i)+'</div>'
+      const ccer = !!(jc && jc.gana && jc.estado !== 'parcial');
+      const cav = (jc && jc.nota) ? '<div class="nota-llave">'+jc.nota+'</div>' : '';
+      return '<div class="m '+(conColon?'colon':'')+(ccer?' resuelto':'')+marca('cu:'+i)+'"><div class="tag">'+cr.rot+' de los 8 clasificados'
+        + (jc ? (ccer?'<span class="jugado">Jugado</span>':'<span class="jugado abierto">A confirmar</span>') : '') + tocar('cu:'+i)+'</div>'
         + fila(cr.top, {pos:(s8.indexOf(cr.top)+1)+'°', act:'cu:'+i+':'+cr.top, ventaja:true,
-                        fijo: !!jc, goles: jc ? (jc.a===cr.top ? jc.gl : jc.gv) : null,
+                        fijo: ccer, parcial: !!jc && !ccer, goles: jc ? (jc.a===cr.top ? jc.gl : jc.gv) : null,
                         origen:T[cr.top].pos+'° de la Zona '+T[cr.top].z,
                         estado: w ? (w===cr.top?'gana':'pierde') : null})
         + (VER_DATOS && MODELO ? barraProb(probSerie(cr.top, cr.bot, false), cr.top, cr.bot) : '')
         + fila(cr.bot, {pos:(s8.indexOf(cr.bot)+1)+'°', act:'cu:'+i+':'+cr.bot,
-                        fijo: !!jc, goles: jc ? (jc.a===cr.bot ? jc.gl : jc.gv) : null,
+                        fijo: ccer, parcial: !!jc && !ccer, goles: jc ? (jc.a===cr.bot ? jc.gl : jc.gv) : null,
                         origen:T[cr.bot].pos+'° de la Zona '+T[cr.bot].z,
                         estado: w ? (w===cr.bot?'gana':'pierde') : null})
-        + '</div>';
+        + cav + '</div>';
     }).join('');
   }
 

@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-16",
+ "actualizado": "2026-11-29",
  "nota": "Resultados del Reducido. Se indexan por los dos equipos del cruce, no por numero de llave, porque el numero depende del orden de la tabla. Un cruce con \"gana\" queda fijo y no se puede cambiar; uno con estado \"parcial\" muestra el marcador pero deja elegir, porque todavia no esta resuelto.",
  "final_ascenso": {
   "a": "godoy",
@@ -42,8 +42,7 @@
    "b": "maipu",
    "gl": 3,
    "gv": 1,
-   "estado": "parcial",
-   "nota": "Suspendido a los 36 del segundo tiempo con Madryn 3-1. Quedan 12 minutos y lo define el Tribunal de Disciplina de AFA. Lo damos por pasado para poder ver los cuartos, pero está a confirmar: podés cambiarlo.",
+   "nota": "Suspendido a los 37 del segundo tiempo por la agresión al arquero de Maipú. El 19/11 el Tribunal de Disciplina lo dio por finalizado con el 3-1 vigente.",
    "gana": "madryn"
   },
   {
@@ -61,7 +60,48 @@
    "gana": "colon"
   }
  ],
- "cuartos": [],
+ "cuartos": [
+  {
+   "a": "tristan",
+   "b": "gyt",
+   "gl": 1,
+   "gv": 1,
+   "gana": "tristan",
+   "ida": "Gimnasia y Tiro 0-0 Tristán Suárez",
+   "vuelta": "Tristán Suárez 1-1 Gimnasia y Tiro",
+   "nota": "Serie igualada 1-1 y dos puntos cada uno: pasa Tristán Suárez por ventaja deportiva."
+  },
+  {
+   "a": "atlanta",
+   "b": "bolivar",
+   "gl": 1,
+   "gv": 1,
+   "gana": "atlanta",
+   "ida": "Cdad. de Bolívar 0-1 Atlanta",
+   "vuelta": "Atlanta 0-1 Cdad. de Bolívar",
+   "nota": "Ganó uno cada uno y 1-1 global: pasa Atlanta por ventaja deportiva."
+  },
+  {
+   "a": "moron",
+   "b": "colon",
+   "gl": 0,
+   "gv": 1,
+   "gana": "colon",
+   "ida": "Colón 0-0 Dep. Morón",
+   "vuelta": "Dep. Morón 0-1 Colón",
+   "nota": "Colón ganó la serie en la cancha: 4 puntos a 1, sin necesidad de la ventaja."
+  },
+  {
+   "a": "madryn",
+   "b": "gimnasiaj",
+   "gl": 2,
+   "gv": 2,
+   "gana": "madryn",
+   "ida": "Gimnasia (J) 1-0 Dep. Madryn",
+   "vuelta": "Dep. Madryn 2-1 Gimnasia (J)",
+   "nota": "Serie igualada 2-2 y tres puntos cada uno: pasa Dep. Madryn por ventaja deportiva."
+  }
+ ],
  "semis": [],
  "final_reducido": []
 }
