@@ -1,6 +1,6 @@
 {
-  "estado": "ok",
-  "intento": "2027-01-01T05:58:00+00:00",
-  "ultimo_ok": "2027-01-01T05:58:00+00:00",
-  "correcciones_aplicadas": []
+  "estado": "error",
+  "detalle": "un grupo de ESPN mezcla zonas nuestras: {'B', 'A'}",
+  "intento": "2027-01-01T14:50:10+00:00",
+  "ultimo_ok": "2027-01-01T05:58:00+00:00"
 }
